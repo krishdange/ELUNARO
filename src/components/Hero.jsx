@@ -1,67 +1,61 @@
-import { services } from '../data/services.js';
-import HeroVisual from './HeroVisual.jsx';
+import { useState } from 'react';
 import Icon from './Icon.jsx';
 import './Hero.css';
 
+const slides = [
+  {
+    label: 'Business software',
+    title: 'Software for growing businesses.',
+    description: 'We build websites and software that help small teams take bookings, manage orders and cut down on paperwork.',
+    image: '/images/hero-team.jpg',
+    link: '#services',
+    action: 'Explore our services',
+  },
+  {
+    label: 'AI assistants',
+    title: 'Find answers while the customer waits',
+    description: 'We build AI assistants that search your company guides and show staff where to check an answer before they reply.',
+    image: '/images/ai.jpg',
+    link: '/services/ai-solutions/',
+    action: 'Explore AI assistants',
+  },
+  {
+    label: 'Daily tasks',
+    title: 'Enter an order once',
+    description: 'We connect your sales and accounts tools so a confirmed order can update stock and prepare an invoice for review.',
+    image: '/images/city.jpg',
+    link: '/services/automation/',
+    action: 'Explore routine tasks',
+  },
+];
+
 export default function Hero() {
+  const [active, setActive] = useState(0);
+  const slide = slides[active];
   return (
     <section id="home" className="hero" aria-labelledby="hero-title">
-      <div className="hero__bg" aria-hidden="true">
-        <div className="hero__beam" />
-        <div className="hero__floor" />
-      </div>
-
-      <div className="container hero__layout">
-        <div className="hero__copy">
-          <p className="hero__eyebrow hero-in" style={{ '--d': 0 }}>
-            <span className="hero__pulse" aria-hidden="true" />
-            Software &amp; AI Studio
-            <span className="hero__eyebrow-sep" aria-hidden="true">/</span>
-            <span className="hero__eyebrow-dim">For ambitious teams, worldwide</span>
-          </p>
-
-          <h1 id="hero-title" className="hero__title">
-            <span className="hero__line hero-in" style={{ '--d': 1 }}>Engineering</span>
-            <span className="hero__line hero-in" style={{ '--d': 2 }}>
-              what comes <span className="serif grad-text hero__accent">next.</span>
-            </span>
-          </h1>
-
-          <p className="hero__lede hero-in" style={{ '--d': 3 }}>
-            ELUNARO designs and builds custom software, practical AI solutions and automated workflows that solve real
-            business problems — engineered to be understood, maintained and grown.
-          </p>
-
-          <div className="hero__ctas hero-in" style={{ '--d': 4 }}>
-            <a href="#contact" className="btn btn--primary">
-              Start a Project
-              <Icon name="arrow-right" />
-            </a>
-            <a href="#work" className="btn btn--ghost">
-              Explore Our Work
-            </a>
+      <div className="hero__stage">
+        <img key={slide.image} className="hero__photo" src={slide.image} alt="" fetchpriority={active === 0 ? 'high' : 'auto'} />
+        <div className="hero__orbit" aria-hidden="true" />
+        <div className="container hero__layout">
+          <div className="hero__copy" aria-live="polite">
+            <div className="hero__label"><span />ELUNARO / {slide.label}</div>
+            <h1 id="hero-title">{active === 0 ? <>Software for <em>growing businesses.</em></> : slide.title}</h1>
+            <p>{slide.description}</p>
+            <a className="hero__action" href="/contact/">Discuss your project<Icon name="arrow-up-right" /></a>
+            <a className="hero__secondary" href={slide.link}>{slide.action}<Icon name="arrow-up-right" /></a>
           </div>
         </div>
-
-        <div className="hero__visual hero-in" style={{ '--d': 2 }}>
-          <HeroVisual />
-        </div>
       </div>
-
-      <div className="container">
-        <nav className="hero__strip hero-in" style={{ '--d': 5 }} aria-label="What we do">
-          <p className="hero__strip-label">What we do</p>
-          <ul>
-            {services.map((s) => (
-              <li key={s.id}>
-                <a href={`#service-${s.id}`}>
-                  <span className="hero__strip-num">{s.number}</span>
-                  {s.short}
-                </a>
-              </li>
+      <div className="hero__navigation">
+        <div className="container hero__nav-inner">
+          <div className="hero__topics" aria-label="Explore our capabilities">
+            {slides.map((item, index) => (
+              <button type="button" className={index === active ? 'is-current' : ''} aria-pressed={index === active} onClick={() => setActive(index)} key={item.label}>{item.label}<Icon name="arrow-right" /></button>
             ))}
-          </ul>
-        </nav>
+          </div>
+          <a href="/work/#industries" className="hero__contact">Industry solutions<Icon name="arrow-up-right" /></a>
+        </div>
       </div>
     </section>
   );

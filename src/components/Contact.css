@@ -1,128 +1,27 @@
-.contact {
-  overflow: hidden;
-}
-.contact__glow {
-  position: absolute;
-  left: 50%;
-  top: 30%;
-  width: min(1100px, 120vw);
-  aspect-ratio: 2;
-  transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(79, 125, 255, 0.14), rgba(169, 139, 255, 0.05) 60%, transparent);
-  pointer-events: none;
-}
+.contact{background:#e8eff1}
+.contact__layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(35px,6vw,90px);align-items:start}
+.contact__intro h1{font-size:clamp(2.5rem,4vw,4.3rem);font-weight:500;max-width:12ch;letter-spacing:-.045em;line-height:1.08;text-wrap:initial}
+.contact__lede{color:var(--text-2);margin-top:22px;max-width:440px;font-size:1.05rem;line-height:1.7}
+.contact__direct{margin-top:40px;display:grid;gap:0}
+.contact__direct h2{font-size:1.13rem;font-weight:600;margin-bottom:12px}
+.contact__direct a{display:flex;align-items:center;gap:12px;font-size:.92rem;padding:13px 0;border-bottom:1px solid #c2d0d5;overflow-wrap:anywhere}
+.contact__direct a:hover{color:#087781}
+.contact__direct a .icon{width:19px;height:19px;color:#18767b}
+.contact__direct a .icon--arrow-up-right{margin-left:auto;width:16px}
+.contact .form-card{background:#fff;border:1px solid #ccd7dd;box-shadow:none;border-radius:0;padding:clamp(20px,3.3vw,38px);min-width:0}
+.contact .form-card::before{display:none}
+.contact .input:focus,.contact .input:focus-visible{background:#fff;border-color:#147a84;box-shadow:0 0 0 3px #187a8420}
+.contact .choice__opt input:checked+.choice__pill{border-color:#15747b;background:#dceeee;color:#142b3e}
+.contact .choice__opt input:checked+.choice__pill .choice__check{background:#18767b}
+.contact .choice__check .icon{color:#fff}
+.contact .field__req{font-family:var(--font-body);letter-spacing:0;text-transform:none;font-size:.75rem}
+@media(max-width:900px){.contact__layout{grid-template-columns:1fr}}
 
-.contact__layout {
-  position: relative;
-  display: grid;
-  gap: clamp(40px, 5vw, 64px);
-}
-
-.contact__intro {
-  display: grid;
-  align-content: start;
-  gap: 22px;
-}
-.contact__title {
-  font-size: var(--fs-h2);
-  max-width: 12ch;
-}
-.contact__lede {
-  max-width: 40ch;
-  font-size: var(--fs-lg);
-  color: var(--text-2);
-}
-
-.next-steps {
-  display: grid;
-  gap: 4px;
-  margin-top: 12px;
-  counter-reset: step;
-}
-.next-step {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 16px;
-  padding: 16px 0;
-  border-top: 1px solid var(--line);
-}
-.next-step__num {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--blue-2);
-}
-.next-step__title {
-  font-weight: 600;
-  margin-bottom: 2px;
-}
-.next-step__body {
-  font-size: var(--fs-sm);
-  color: var(--text-2);
-}
-
-.contact__direct {
-  display: grid;
-  gap: 4px;
-  margin-top: 8px;
-}
-.contact__direct .link-arrow {
-  font-size: var(--fs-md);
-}
-
-@media (min-width: 1000px) {
-  .contact__layout {
-    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-    gap: 72px;
-  }
-  .contact__intro {
-    position: sticky;
-    top: calc(var(--nav-h) + 48px);
-    align-self: start;
-  }
-}
-
-/* WhatsApp + direct details */
-.contact__whatsapp {
-  display: grid;
-  gap: 12px;
-  justify-items: start;
-  margin-top: 8px;
-}
-.btn--whatsapp {
-  color: #04150c;
-  background: #25d366;
-  box-shadow: 0 10px 30px -12px rgba(37, 211, 102, 0.6);
-}
-.btn--whatsapp:hover {
-  background: #3ae07a;
-}
-.contact__details {
-  display: grid;
-  gap: 8px;
-  font-size: var(--fs-sm);
-  color: var(--text-2);
-}
-.contact__details li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  overflow-wrap: anywhere;
-}
-.contact__details .icon {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  color: var(--blue-2);
-}
-.contact__details a {
-  transition: color var(--dur-1);
-}
-.contact__details a:hover {
-  color: var(--text);
-}
+.form__heading { font-size: 1.6rem; margin-bottom: 24px; }
+.contact .choice legend { margin-bottom: 10px; }
+.contact .field__label-row { flex-wrap: wrap; gap: 3px 8px; }
+.contact .choice__pill, .contact .input { border-color: #8597a2; }
+.contact .choice__opt input:focus-visible + .choice__pill { outline: 2px solid var(--blue); outline-offset: 2px; }
+.contact .input[aria-invalid=true] { border-color: var(--danger); }
+.contact .field__req { font-weight: 500; }
+@media (max-width:560px) { .contact .input { font-size: 1rem; } }

@@ -1,46 +1,38 @@
 import { projects } from '../data/projects.js';
-import SectionHead from './SectionHead.jsx';
-import ProjectCard from './ProjectCard.jsx';
-import Reveal from './Reveal.jsx';
+import { inquiryLink } from '../data/pages.js';
 import Icon from './Icon.jsx';
 import './Work.css';
 
 export default function Work() {
-  const featured = projects.find((p) => p.featured);
-  const rest = projects.filter((p) => p !== featured);
-  const hasConcepts = projects.some((p) => p.kind === 'concept');
-
   return (
-    <section id="work" className="section work" aria-labelledby="work-title">
+    <section id="solutions" className="section solutions" aria-labelledby="work-title">
       <div className="container">
-        <SectionHead
-          split
-          id="work-title"
-          index="03"
-          label="Selected work"
-          title={
-            <>
-              Systems we <span className="serif grad-text">design</span> and build.
-            </>
-          }
-          lede="A look at the kinds of products ELUNARO engineers — from data-rich web applications to grounded AI assistants and automated back-office flows."
-        />
-
-        {hasConcepts ? (
-          <Reveal className="work__notice" role="note">
-            <Icon name="info" />
-            <p>
-              <strong>Transparency note:</strong> the projects below are demonstration concepts that illustrate our
-              capabilities. They are not client engagements, and no results are implied.
-            </p>
-          </Reveal>
-        ) : null}
-
-        <div className="work__grid">
-          {featured ? <ProjectCard project={featured} /> : null}
-          {rest.map((p, i) => (
-            <ProjectCard key={p.id} project={p} delay={i % 3} />
-          ))}
+        <div className="editorial-heading">
+          <div>
+            <p className="section-kicker">Practical examples</p>
+            <h2 id="work-title">Industry solutions</h2>
+          </div>
+          <p className="editorial-heading__description">Choose an industry to see how a common problem could be solved. These examples are illustrative and do not describe completed client projects.</p>
+        </div>
+        <div className="solutions__layout" id="industries">
+          <img src="/images/collaboration.jpg" alt="" loading="lazy" width="1200" height="800" />
+          <div>
+            <h3>Industries we can help</h3>
+            {projects.map((project, index) => (
+              <details key={project.id} open={index === 0}>
+                <summary>{project.category}<Icon name="chevron" /></summary>
+                <h4>{project.title}</h4>
+                <p>{project.problem}</p>
+                <p>{project.description}</p>
+                {project.links?.map(link => (
+                  <a key={link.href} className="editorial-link" href={link.href} target="_blank" rel="noreferrer">{link.label}<Icon name="arrow-up-right" /></a>
+                ))}
+                <a href={inquiryLink(project.service)} className="editorial-link">
+                  Discuss a similar project<span className="sr-only"> for {project.category}</span><Icon name="arrow-up-right" />
+                </a>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>

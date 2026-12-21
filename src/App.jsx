@@ -1,38 +1,26 @@
-import { useCallback, useMemo, useState } from 'react';
-import { ContactIntentContext } from './context/ContactIntent.js';
 import Nav from './components/Nav.jsx';
-import Hero from './components/Hero.jsx';
-import Services from './components/Services.jsx';
-import Process from './components/Process.jsx';
-import Work from './components/Work.jsx';
-import About from './components/About.jsx';
-import FAQ from './components/FAQ.jsx';
-import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
-import BackToTop from './components/BackToTop.jsx';
+import { Page } from './components/Pages.jsx';
+import { inquiryLink } from './data/pages.js';
+import './styles/editorial.css';
 
-export default function App() {
-  const [intent, setIntent] = useState({ service: '', nonce: 0 });
-  const requestService = useCallback((service) => setIntent((prev) => ({ service, nonce: prev.nonce + 1 })), []);
-  const contactIntent = useMemo(() => ({ intent, requestService }), [intent, requestService]);
-
+export default function App({ page }) {
+  const topic = page?.service?.id || page?.guide?.service;
   return (
-    <ContactIntentContext.Provider value={contactIntent}>
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <Nav />
+    <div id="top">
+      <a href="#main" className="skip-link">Skip to content</a>
+      <Nav path={page?.path} />
       <main id="main" tabIndex={-1}>
-        <Hero />
-        <Services />
-        <Process />
-        <Work />
-        <About />
-        <FAQ />
-        <Contact />
+        <Page page={page} />
+        {page && !['/contact/', '/privacy/'].includes(page.path) &&
+          <section className="consult">
+            <div className="container">
+              <h2>What would you like to change?</h2>
+              <a className="btn btn--primary" href={topic ? inquiryLink(topic) : '/contact/'}>Request a consultation ↗</a>
+            </div>
+          </section>}
       </main>
       <Footer />
-      <BackToTop />
-    </ContactIntentContext.Provider>
+    </div>
   );
 }
