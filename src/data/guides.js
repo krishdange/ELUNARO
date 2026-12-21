@@ -1,0 +1,47 @@
+export const guides = [
+  {
+    slug: 'before-you-automate', category: 'Daily operations', image: 'workshop',
+    title: 'Which task should you automate first?',
+    summary: 'Use a week of real work to spot a good candidate and decide where a person still needs to check the result.',
+    service: 'automation',
+    intro: 'Start with a task people quietly do twice. Take an invoice that arrives by email. Someone reads the amount, enters it in a sheet, then types it again into the accounts system. The second entry is a useful place to start looking.',
+    sections: [
+      ['Keep a small tally', 'For one ordinary week, make a mark each time the task comes up. Record how many minutes you spend on it and put a star beside anything unusual. A missing order number, for example, might take longer to resolve than ten ordinary invoices.'],
+      ['Separate the rule from the judgement', 'Write a sentence that starts with “When” and ends with an action. “When an invoice number already exists for this supplier, flag it for review.” That is a rule. Deciding whether the supplier sent a correction or a duplicate needs context. Leave that decision with the buyer.'],
+      ['Estimate the time you could recover', 'Suppose there are 40 invoices in a week. If copying takes three minutes and checking the copied details takes one minute, the most you could save is 80 minutes. Subtract time spent fixing exceptions and maintaining the new process. Use your own numbers in our time calculator.'],
+      ['Try a small batch first', 'Run the proposed change alongside the current process. Include a duplicate, a credit note and a missing order number. Compare the two lists. If a mistake disappears from view, fix the review step before letting the system update live records.'],
+    ],
+    takeaway: 'A good first task has a clear rule, a visible result and someone responsible when the rule fails.',
+    resource: ['/work/#calculator', 'Try the time calculator'],
+  },
+  {
+    slug: 'project-brief', category: 'Planning a project', image: 'collaboration',
+    title: 'A one-page brief for your next website',
+    summary: 'Give potential suppliers the same starting point so you can compare what their quotes actually include.',
+    service: 'web-saas',
+    intro: '“We need a better website” can mean anything from updating a price list to replacing a phone booking system. Before you ask for a quote, describe one visit that should end well. Here is a brief you can adapt for your business.',
+    sections: [
+      ['Name the visitor and the task', 'For a repair business, the visitor might be a homeowner with a leaking tap. They need to check whether you cover their area, see the call-out fee and request a time. Put those three actions at the top of the brief.'],
+      ['Describe what happens next', 'Does the customer have a confirmed booking, or will a dispatcher call back? Say who receives the request, what they can change and what the customer sees if the requested slot has already gone. These details can change a quote considerably.'],
+      ['List what you already have', 'Name the calendar, email account or booking system you use today. Say who owns the domain name, who can update opening hours and who will supply the photographs. Leave passwords out of the brief.'],
+      ['Write a test for launch day', 'Try this example. “From a phone, a visitor outside our service area should see that we cannot take the job before entering their address.” Ask each supplier to explain how they would test that and who would fix a problem after launch.'],
+    ],
+    takeaway: 'Copy these prompts into your brief. Who is visiting? What should they do? Who follows up? What must stay? How will we check it works?',
+    resource: ['/services/web-saas/', 'Explore online booking and websites'],
+  },
+  {
+    slug: 'check-ai-answers', category: 'Using AI at work', image: 'ai',
+    title: 'Can your team trust an AI answer?',
+    summary: 'Test an assistant with a current policy, an old copy and a question that has no published answer.',
+    service: 'ai-solutions',
+    intro: 'An answer can sound convincing even when it comes from last year’s price list. Before staff rely on an assistant, ask a colleague who knows the subject to prepare a short answer sheet. Use made-up customer details for the test.',
+    sections: [
+      ['Start with a question you can check', 'Choose a question such as “How long do I have to return an unopened item?” Write down the correct answer, the exact paragraph and the date of the current policy. Check that the assistant points to that paragraph and that its link opens.'],
+      ['Give it two different dates', 'Include an older policy with a different return period. Ask the same question again. Then ask about an order placed before the policy changed. The assistant should ask for a purchase date if it needs one.'],
+      ['Ask something the guide leaves out', 'If the policy says nothing about damaged packaging, try that question. A useful answer explains what is missing and sends the question to someone who can decide. Record a confident guess as a failure.'],
+      ['Repeat the check after changes', 'Keep the question, expected answer, actual answer and reviewer in one table. Run the same questions when a document changes. For staff with different access, also check that a restricted document never appears in an answer to someone who cannot open it.'],
+    ],
+    takeaway: 'Choose a person to own the source documents and review disputed answers before the assistant becomes part of daily work.',
+    resource: ['/services/ai-solutions/', 'Explore staff assistants'],
+  },
+];

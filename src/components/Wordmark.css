@@ -1,20 +1,3 @@
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--text);
-}
-.wordmark__text {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.02rem;
-  letter-spacing: 0.32em;
-  /* optical correction for trailing letter-spacing */
-  margin-right: -0.32em;
-}
-.brandmark {
-  transition: transform 600ms var(--ease-out);
-}
-a:hover .brandmark {
-  transform: rotate(-24deg);
-}
+.wordmark{display:inline-flex;align-items:center;gap:11px;color:inherit;white-space:nowrap}
+.wordmark__text{font-family:var(--font-body);font-size:1.06rem;font-weight:650;letter-spacing:.20em}
+.brandmark{flex:none}

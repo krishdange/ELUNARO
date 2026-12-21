@@ -76,7 +76,8 @@ export function composeInquiryText(v, serviceLabel) {
 }
 
 export function buildMailto(v, serviceLabel) {
-  if (!site.contactEmail) return '';
+  const recipient = site.contactEmail || site.owner.email;
+  if (!recipient) return '';
   const subject = `Project inquiry — ${v.name || 'New project'}`;
-  return `mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composeInquiryText(v, serviceLabel))}`;
+  return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composeInquiryText(v, serviceLabel))}`;
 }

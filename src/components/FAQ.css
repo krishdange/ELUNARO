@@ -139,3 +139,11 @@
     align-self: start;
   }
 }
+.faq{background:#fff}
+.faq__title{text-wrap:initial;font-weight:500;max-width:15ch;line-height:1.12}
+.acc__trigger{grid-template-columns:1fr auto;border-radius:0;padding-inline:0}
+.acc__inner p{padding-left:0}
+.acc__icon{border-radius:0}
+.faq .link-arrow{color:#126970}
+.acc.is-open .acc__icon{transform:none}
+.acc.is-open .acc__icon .icon{transform:rotate(45deg)}

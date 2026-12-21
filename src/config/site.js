@@ -1,27 +1,13 @@
-/**
- * Central site configuration.
- *
- * Contact details are intentionally empty by default — nothing here is invented.
- * Provide real values through environment variables (see `.env.example`)
- * or by editing the fallbacks below.
- */
 const env = import.meta.env;
+const contactEmail = env.VITE_CONTACT_EMAIL?.trim() || 'elunaro.technologies@gmail.com';
 
 export const site = {
   name: 'ELUNARO',
   tagline: 'Software & AI Studio',
-  description:
-    'A software and AI studio designing and engineering custom software, practical AI solutions and automated workflows for ambitious teams.',
+  description: 'ELUNARO builds websites and custom software that help growing businesses manage orders, bookings and daily tasks.',
 
-  /** Public contact email. Leave empty until a real inbox exists. */
-  contactEmail: (env.VITE_CONTACT_EMAIL || '').trim(),
-
-  /**
-   * Endpoint that receives the inquiry form as a JSON POST.
-   * Works with services such as Formspree, Basin or a custom serverless function.
-   * Default: FormSubmit, which emails each inquiry to the owner's inbox.
-   */
-  formEndpoint: (env.VITE_FORM_ENDPOINT || 'https://formsubmit.co/ajax/dangekrish68@gmail.com').trim(),
+  contactEmail,
+  formEndpoint: env.VITE_FORM_ENDPOINT?.trim() || `https://formsubmit.co/ajax/${contactEmail}`,
 
   /** Add real profiles only, e.g. { label: 'LinkedIn', href: 'https://…' } */
   socials: [],
@@ -29,7 +15,7 @@ export const site = {
   /** Direct contact details shown in the contact section and footer. */
   owner: {
     name: 'Krish Dange',
-    email: 'dangekrish68@gmail.com',
+    email: contactEmail,
     phone: '8878154226',
     phoneDisplay: '+91 88781 54226',
     /** International format without "+" or spaces, as wa.me expects. */
@@ -42,9 +28,10 @@ export const whatsappLink = `https://wa.me/${site.owner.whatsapp}?text=${encodeU
 )}`;
 
 export const navLinks = [
-  { id: 'home', label: 'Home' },
-  { id: 'services', label: 'Services' },
-  { id: 'work', label: 'Work' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'services', label: 'What We Do', href: '/services/' },
+  { id: 'about', label: 'Who We Are', href: '/company/' },
+  { id: 'insights', label: 'Insights', href: '/insights/' },
+  { id: 'work', label: 'Our Work', href: '/work/' },
+  { id: 'process', label: 'How We Work', href: '/approach/' },
+  { id: 'contact', label: 'Contact Us', href: '/contact/' },
 ];

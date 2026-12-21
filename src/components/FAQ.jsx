@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react';
 import { faqs } from '../data/faq.js';
-import Reveal from './Reveal.jsx';
 import Icon from './Icon.jsx';
 import './FAQ.css';
 
@@ -34,27 +33,18 @@ export default function FAQ() {
     <section id="faq" className="section faq" aria-labelledby="faq-title">
       <div className="container faq__layout">
         <div className="faq__intro">
-          <Reveal as="p" className="eyebrow">
-            <span className="eyebrow__index">05</span>
-            <span className="eyebrow__rule" aria-hidden="true" />
-            FAQ
-          </Reveal>
-          <Reveal as="h2" id="faq-title" className="faq__title" delay={1}>
-            Questions, <span className="serif grad-text">answered</span> plainly.
-          </Reveal>
-          <Reveal as="p" className="faq__lede" delay={2}>
-            Can’t find what you’re looking for? Ask us directly — there are no wrong questions at the start of a
-            project.
-          </Reveal>
-          <Reveal delay={3}>
-            <a href="#contact" className="link-arrow">
+          <p className="section-kicker">FAQ</p>
+          <h2 id="faq-title" className="faq__title">Frequently asked questions</h2>
+          <p className="faq__lede">Have a question about your business?</p>
+          <div>
+            <a href="/contact/" className="link-arrow">
               Ask a question
               <Icon name="arrow-right" />
             </a>
-          </Reveal>
+          </div>
         </div>
 
-        <Reveal className="accordion" delay={1}>
+        <div className="accordion">
           {faqs.map((item, i) => {
             const isOpen = open.has(i);
             const btnId = `faq-btn-${i}`;
@@ -72,9 +62,6 @@ export default function FAQ() {
                     onClick={() => toggle(i)}
                     onKeyDown={(e) => onKeyDown(e, i)}
                   >
-                    <span className="acc__num" aria-hidden="true">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
                     <span className="acc__q">{item.q}</span>
                     <span className="acc__icon" aria-hidden="true">
                       <Icon name="plus" />
@@ -89,7 +76,7 @@ export default function FAQ() {
               </div>
             );
           })}
-        </Reveal>
+        </div>
       </div>
     </section>
   );

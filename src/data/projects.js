@@ -1,66 +1,27 @@
-/**
- * Portfolio entries.
- *
- * The entries below are DEMONSTRATION CONCEPTS. They illustrate the kinds of
- * systems ELUNARO builds and are clearly labelled as such on the site.
- * Replace them with real projects when available.
- *
- * Fields
- * - kind:     'concept' | 'client' | 'internal'  → controls the badge shown
- * - visual:   'dashboard' | 'assistant' | 'automation' | 'api' → built-in CSS thumbnail
- * - image:    optional { src, alt } to show a real screenshot instead of `visual`
- * - links:    optional array of { label, href } — only add real, working URLs
- * - service:  id from services.js, preselected when someone clicks "Discuss a similar project"
- * - featured: render as the large lead project (use on one entry)
- */
+// Illustrative scenarios only. Keep verified client work separate.
 export const projects = [
   {
-    id: 'ops-dashboard',
-    kind: 'concept',
-    featured: true,
-    title: 'Operations Insight Workspace',
-    category: 'Web Application · SaaS',
-    description:
-      'A concept for a multi-tenant analytics workspace that brings operational data from several tools into one clear, role-aware view — with saved reports and granular permissions.',
-    tech: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
-    visual: 'dashboard',
-    service: 'web-saas',
-    links: [],
+    id: 'ops-dashboard', kind: 'concept', service: 'web-saas',
+    category: 'Home repair and maintenance', title: 'Give customers a clear arrival time',
+    problem: 'Customers call throughout the day to find out when a technician will arrive.',
+    description: 'A booking page could show the latest visit time and let customers request a change. Dispatchers could see those requests alongside the day’s jobs.',
   },
   {
-    id: 'knowledge-assistant',
-    kind: 'concept',
-    title: 'Grounded Knowledge Assistant',
-    category: 'AI Integration',
-    description:
-      'An assistant that answers questions from internal documentation using retrieval, citing its sources so every answer can be checked.',
-    tech: ['Python', 'FastAPI', 'LLM API', 'Vector search'],
-    visual: 'assistant',
-    service: 'ai-solutions',
-    links: [],
+    id: 'knowledge-assistant', kind: 'concept', service: 'ai-solutions',
+    category: 'Education and training', title: 'Answer enrolment questions consistently',
+    problem: 'Staff search through course guides to check fees, dates and entry requirements.',
+    description: 'An assistant could find the relevant passage in the current guide. Staff could verify the details while a student is still on the phone.',
   },
   {
-    id: 'invoice-automation',
-    kind: 'concept',
-    title: 'Invoice-to-Ledger Pipeline',
-    category: 'Workflow Automation',
-    description:
-      'An automated flow that extracts invoice data, routes exceptions for human approval and syncs approved records to accounting.',
-    tech: ['Node.js', 'Queues', 'Webhooks', 'Document AI'],
-    visual: 'automation',
-    service: 'automation',
-    links: [],
+    id: 'invoice-automation', kind: 'concept', service: 'automation',
+    category: 'Wholesale and distribution', title: 'Spot invoice errors before payment',
+    problem: 'Checking supplier invoices against purchase orders takes up much of the accounts team’s day.',
+    description: 'Software could compare quantities and prices, then highlight differences for a buyer to review before the accounts team pays.',
   },
   {
-    id: 'commerce-api',
-    kind: 'concept',
-    title: 'Unified Commerce API Layer',
-    category: 'API & Systems Engineering',
-    description:
-      'A single, documented API in front of store, payment and fulfilment providers, normalising their data for every client app.',
-    tech: ['TypeScript', 'REST', 'GraphQL', 'OAuth 2.0'],
-    visual: 'api',
-    service: 'api-systems',
-    links: [],
+    id: 'commerce-api', kind: 'concept', service: 'api-systems',
+    category: 'Retail and online stores', title: 'Keep stock levels up to date',
+    problem: 'An item sells in the shop but still appears available online.',
+    description: 'Connecting the till to the online store could update stock after each sale and help prevent orders you cannot fill.',
   },
 ];

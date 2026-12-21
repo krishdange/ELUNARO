@@ -1,22 +1,30 @@
 export const faqs = [
   {
-    q: 'What kinds of projects can ELUNARO work on?',
-    a: 'Custom business software, AI features and integrations, workflow automation, web applications and SaaS products, and API or backend systems that connect existing tools. If your project sits somewhere in between, describe the problem — we will tell you honestly whether it is a good fit.',
+    q: 'What should I share in my first message?',
+    a: 'Tell us what you do, who needs help and what slows them down. For example, “We take bookings by phone and sometimes give two people the same slot.” You can leave budget and dates blank.',
   },
   {
-    q: 'Can you work with an early-stage startup?',
-    a: 'Yes. With early-stage teams we usually focus on a well-scoped first version: the smallest product that tests your core idea with real users, built on foundations that will not need to be thrown away later.',
+    q: 'How much will it cost?',
+    a: 'Cost depends on what people need to do, which tools must work together and how much information needs to move. We can price a smaller first version separately so you can decide what to include.',
   },
   {
-    q: 'How does a project begin?',
-    a: 'With a conversation. You share what you are trying to achieve, we ask questions to understand the context and constraints, and then we propose an approach and scope in writing before any build work starts.',
+    q: 'How long will it take?',
+    a: 'A booking page and a complete order system need different amounts of work. Tell us if you have a launch date. We’ll explain what can be ready by then and what may need to wait.',
   },
   {
-    q: 'Can an existing application be improved?',
-    a: 'Often, yes. We can review an existing codebase or product, identify what to keep, fix or rebuild, and then improve it incrementally — new features, better performance, a refreshed interface or new integrations.',
+    q: 'Can I keep the software I already use?',
+    a: 'Often, yes. We’ll check how your current tools share information and whether we can improve a specific part before suggesting a replacement.',
   },
   {
-    q: 'How are project scope and pricing determined?',
-    a: 'Scope, timeline and pricing depend on your requirements, complexity and priorities, so we do not quote fixed numbers up front. After an initial conversation we prepare a written proposal that states clearly what is included.',
+    q: 'Can you help me test a new business idea?',
+    a: 'Yes. We can build a small first version around one customer task, such as booking a class. You can see how people use it before investing in more features.',
+  },
+  {
+    q: 'Do I need AI for this?',
+    a: 'A simple rule is often enough for reminders or repeat calculations. AI can help when the job involves reading lots of text. We’ll discuss what information it can use and which answers a person should check.',
+  },
+  {
+    q: 'Who owns the software and who looks after it?',
+    a: 'Ownership, account access and support depend on the agreement. Before work begins, ask us to list what you’ll receive, any ongoing fees and who will handle updates after launch.',
   },
 ];

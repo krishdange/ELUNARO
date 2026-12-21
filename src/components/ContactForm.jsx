@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { services } from '../data/services.js';
-import { useContactIntent } from '../context/ContactIntent.js';
 import { site } from '../config/site.js';
 import {
   budgetOptions,
   timelineOptions,
+  MESSAGE_MIN,
   MESSAGE_MAX,
   validateInquiry,
   submitInquiry,
@@ -14,7 +14,7 @@ import {
 import Icon from './Icon.jsx';
 import './ContactForm.css';
 
-const serviceOptions = [...services.map((s) => ({ id: s.id, label: s.short })), { id: 'other', label: 'Something else' }];
+const serviceOptions = [...services.map((s) => ({ id: s.id, label: s.short })), { id: 'other', label: 'Other or not sure' }];
 const fieldOrder = ['name', 'email', 'service', 'message'];
 const MIN_FILL_MS = 2500; // humans don't complete this form faster than this
 
@@ -56,8 +56,8 @@ function Field({ id, label, required, error, hint, children, className = '' }) {
 export default function ContactForm() {
   const uid = useId().replace(/:/g, '');
   const id = (name) => `${uid}-${name}`;
-  const { intent } = useContactIntent();
 
+  const [ready, setReady] = useState(false);
   const [values, setValues] = useState(initialValues);
   const [touched, setTouched] = useState({});
   const [attempted, setAttempted] = useState(false);
@@ -70,13 +70,13 @@ export default function ContactForm() {
   const errors = validateInquiry(values);
   const visibleError = (name) => ((attempted || touched[name]) && errors[name]) || '';
 
-  // Preselect a service when a "Discuss…" CTA elsewhere on the page is used
   useEffect(() => {
-    if (intent.nonce > 0 && intent.service) {
-      setValues((v) => ({ ...v, service: intent.service }));
-      setStatus((s) => (s === 'success' ? 'idle' : s));
+    setReady(true);
+    const service = new URLSearchParams(window.location.search).get('service');
+    if (serviceOptions.some(option => option.id === service)) {
+      setValues(current => ({ ...current, service }));
     }
-  }, [intent]);
+  }, []);
 
   const update = (e) => {
     const { name, value } = e.target;
@@ -175,7 +175,9 @@ export default function ContactForm() {
   const msgLen = values.message.trim().length;
 
   return (
-    <form ref={formRef} className="form-card form" noValidate onSubmit={onSubmit} aria-describedby={`${uid}-form-note`}>
+    <form method="post" aria-label="Project inquiry" ref={formRef} className="form-card form" noValidate onSubmit={onSubmit} aria-describedby={`${uid}-form-note`}>
+      <h2 className="form__heading">Project inquiry</h2>
+      <noscript>Please enable JavaScript to send the form or use the direct contact options.</noscript>
       <div className="form__grid">
         <Field id={id('name')} label="Full name" required error={visibleError('name')}>
           <input
@@ -194,7 +196,7 @@ export default function ContactForm() {
           />
         </Field>
 
-        <Field id={id('email')} label="Business email" required error={visibleError('email')}>
+        <Field id={id('email')} label="Email address" required error={visibleError('email')}>
           <input
             id={id('email')}
             name="email"
@@ -228,17 +230,16 @@ export default function ContactForm() {
         <fieldset
           className={`field field--full choice ${visibleError('service') ? 'has-error' : ''}`}
           aria-describedby={describedBy('service')}
-          aria-required="true"
         >
-          <div className="field__label-row">
-            <legend className="field__label">Service of interest</legend>
-            <span className="field__req is-required">Required</span>
-          </div>
+          <legend className="field__label">
+            What do you need help with? <span className="field__req is-required">Required</span>
+          </legend>
           <div className="choice__options">
             {serviceOptions.map((opt) => (
               <label key={opt.id} className="choice__opt">
                 <input
                   type="radio"
+                  required
                   name="service"
                   value={opt.id}
                   checked={values.service === opt.id}
@@ -264,7 +265,7 @@ export default function ContactForm() {
 
         <Field
           id={id('message')}
-          label="Project description"
+          label="Tell us about your project"
           required
           error={visibleError('message')}
           className="field--full"
@@ -278,19 +279,19 @@ export default function ContactForm() {
             value={values.message}
             onChange={update}
             onBlur={blur}
-            placeholder="What are you trying to achieve? Who will use it? Is there an existing system involved?"
+            placeholder="For example, we take orders by phone and want customers to order online."
             aria-required="true"
             aria-invalid={Boolean(visibleError('message'))}
             aria-describedby={[describedBy('message'), `${id('message')}-count`].filter(Boolean).join(' ')}
             maxLength={MESSAGE_MAX}
           />
           <span id={`${id('message')}-count`} className="field__count" aria-live="off">
-            {msgLen} / {MESSAGE_MAX}
+            {msgLen < MESSAGE_MIN ? `At least ${MESSAGE_MIN} characters` : `${msgLen} / ${MESSAGE_MAX}` }
           </span>
           </div>
         </Field>
 
-        <Field id={id('budget')} label="Budget range">
+        <Field id={id('budget')} label="Budget (USD)">
           <div className="select">
             <select id={id('budget')} name="budget" className="input" value={values.budget} onChange={update}>
               <option value="">Select a range</option>
@@ -304,7 +305,7 @@ export default function ContactForm() {
           </div>
         </Field>
 
-        <Field id={id('timeline')} label="Expected timeline">
+        <Field id={id('timeline')} label="When do you need it?">
           <div className="select">
             <select id={id('timeline')} name="timeline" className="input" value={values.timeline} onChange={update}>
               <option value="">Select a timeline</option>
@@ -373,7 +374,7 @@ export default function ContactForm() {
           <div className="notice notice--warn" ref={statusRef} tabIndex={-1}>
             <Icon name="info" />
             <div>
-              <p className="notice__title">That was quick!</p>
+              <p className="notice__title">Please review your message.</p>
               <p>Please take a moment to review your details, then submit again.</p>
             </div>
           </div>
@@ -382,10 +383,9 @@ export default function ContactForm() {
 
       <div className="form__foot">
         <p id={`${uid}-form-note`} className="form__note">
-          Fields marked <span className="field__req is-required">Required</span> must be completed. Your details are used
-          only to respond to your inquiry.
+          We’ll use your details to reply. Please leave out passwords and private customer information. <a href="/privacy/" target="_blank" rel="noopener noreferrer">How we handle your details (new tab)</a>
         </p>
-        <button type="submit" className="btn btn--primary form__submit" disabled={status === 'submitting'} aria-disabled={status === 'submitting'}>
+        <button type="submit" className="btn btn--primary form__submit" disabled={!ready || status === 'submitting'}>
           {status === 'submitting' ? (
             <>
               <span className="spinner" aria-hidden="true" />
